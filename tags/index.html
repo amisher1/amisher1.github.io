@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -12,7 +12,7 @@
     
     
     
-    <title>404 | Amish&#39;s Blog</title>
+    <title>标签 | Amish&#39;s Blog</title>
     <link href="https://amish-0505.xyz" rel="prefetch" />
 
     
@@ -45,19 +45,8 @@
         }
     </style>
     
-    <!--<script type="text/javascript">
-      if (document.images) {
-        var avatar = new Image();
-        avatar.src = '/imgs/avatar.jpg'
-        var previews = '1.png'.split(',')
-        var previewsPreLoad = []
-        for(var i = 0; i < length; i++) {
-          previewsPreLoad.push(new Image())
-          previewsPreLoad[previewsPreLoad.length - 1].src = '/imgs/preview' + previews[i]
-        }
-      }
-    </script>-->
 <meta name="generator" content="Hexo 8.1.2"></head>
+
 <body>
     <!-- 背景轮播图功能 -->
     <section class="hidden-xs">
@@ -80,7 +69,7 @@
                     aria-expanded="false">
                 <span class="fa fa-lg fa-reorder"></span>
             </button>
-            <a href="https://amish-0505.xyz">
+            <a href="/">
                 
                 <style>
                     #gal-header .navbar-brand {
@@ -101,7 +90,7 @@
             <ul class="nav navbar-nav" id="menu-gal">
                 
                 
-                <li class="">
+                <li class="" data-menu-url="/">
                     <a href="/">
                         <i class="fa fa-home"></i>首页
                     </a>
@@ -109,7 +98,7 @@
                 
                 
                 
-                <li class="">
+                <li class="" data-menu-url="archives">
                     <a href="/archives">
                         <i class="fa fa-archive"></i>归档
                     </a>
@@ -118,8 +107,7 @@
                 
                 
                 
-                <li class="dropdown">
-                    <!-- TODO 添加hover dropdown效果 -->
+                <li class="dropdown " data-menu-url="categories">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown"
                        aria-haspopup="true" aria-expanded="false" data-hover="dropdown">
                         <i class="fa fa-list"></i>分类
@@ -132,7 +120,10 @@
                         </li>
                         
                         
-                        
+                        <li class="divider"></li>
+                        <li>
+                            <a href="/categories">查看全部分类</a>
+                        </li>
                     </ul>
                 </li>
                 
@@ -140,8 +131,7 @@
                 
                 
                 
-                <li class="dropdown">
-                    <!-- TODO 添加hover dropdown效果 -->
+                <li class="dropdown current" data-menu-url="tags">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown"
                        aria-haspopup="true" aria-expanded="false" data-hover="dropdown">
                         <i class="fa fa-tags"></i>标签
@@ -154,14 +144,17 @@
                         </li>
                         
                         
-                        
+                        <li class="divider"></li>
+                        <li>
+                            <a href="/tags">查看全部标签</a>
+                        </li>
                     </ul>
                 </li>
                 
                 
                 
                 
-                <li class="">
+                <li class="" data-menu-url="about">
                     <a href="/about">
                         <i class="fa fa-user"></i>关于我
                     </a>
@@ -172,14 +165,53 @@
         </div>
     </div>
 </header>
+
+    <div id="gal-pjax-progress" class="gal-pjax-progress" role="progressbar" aria-hidden="true"></div>
     <div id="gal-body">
         <div class="container">
             <div class="row">
                 <div class="col-md-8 gal-right" id="mainstay">
-                    <!-- 搜索页面(尽可能接近ZanBlog搜索功能) -->
-
-<!-- 404 自定义页面 -->
-<!-- 有其他想自定义的page在这里添加判断条件, 并且写好对应的模板渲染文件 -->
+                    <article class="article well article-body" id="article-tags">
+    <div class="breadcrumb">
+        <i class="fa fa-home"></i>
+        <a href="/">Amish&#39;s Blog</a>
+        >
+        <span>标签</span>
+    </div>
+    <!-- 大型设备详细文章 -->
+    <div class="hidden-xs">
+        <div class="title-article">
+            <h1>
+                <a href="/tags">标签集合</a>
+            </h1>
+        </div>
+    </div>
+    <!-- 小型设备详细文章 -->
+    <div class="visible-xs">
+        <center>
+            <div class="title-article">
+                <h4>
+                    <a href="/tags">标签集合</a>
+                </h4>
+            </div>
+        </center>
+    </div>
+    <div class="content-article taxonomy-content">
+        
+        
+        <ul class="taxonomy-list">
+            
+            <li>
+                <a class="taxonomy-item" href="/tags/daily/">
+                    <span class="taxonomy-name">daily</span>
+                    <span class="badge">1 篇文章</span>
+                </a>
+            </li>
+            
+        </ul>
+        
+    </div>
+</article>
 
                 </div>
                 <aside class="col-md-4 gal-left" id="sidebar">
@@ -208,18 +240,6 @@
             <p class="author-description"><p>为尘和土，随风与露</p>
 </p>
         </div>
-    </div>
-</aside>
-    
-    <aside id="sidebar-recent_comments">
-    <div class="panel panel-gal recent hidden-xs" data-aos="fade-up" data-aos-duration="2000">
-        <div class="panel-heading">
-            <i class="fa fa-comments"></i>
-            最新评论
-            <i class="fa fa-times-circle panel-remove"></i>
-            <i class="fa fa-chevron-circle-up panel-toggle"></i>
-        </div>
-        <ul class="list-group list-group-flush"></ul>
     </div>
 </aside>
     
@@ -275,17 +295,17 @@
 
                 
                 <li>
-                    <a href="/404/index.html#sidebar-tags" data-toggle="tab" id="tags-tab">热门标签</a>
+                    <a href="#sidebar-tags" data-toggle="tab" id="tags-tab">热门标签</a>
                 </li>
                 
                 
                 <li>
-                    <a href="/404/index.html#sidebar-friend-links" data-toggle="tab" id="friend-links-tab">友情链接</a>
+                    <a href="#sidebar-friend-links" data-toggle="tab" id="friend-links-tab">友情链接</a>
                 </li>
                 
                 
                 <li>
-                    <a href="/404/index.html#sidebar-links" data-toggle="tab" id="links-tab">个人链接</a>
+                    <a href="#sidebar-links" data-toggle="tab" id="links-tab">个人链接</a>
                 </li>
                 
             </ul>
@@ -293,9 +313,11 @@
                 
                 <div class="cloud-tags tab-pane nav bs-sidenav fade" id="sidebar-tags">
     
-    <a href="/tags/daily/" style="font-size: 8.438807867378355px;" class="tag-cloud-link">daily</a>
+    
+    <a href="/tags/daily/" style="font-size: 18px;" class="tag-cloud-link" title="1 篇文章">daily</a>
     
 </div>
+
                 
                 
                 <div class="friend-links tab-pane nav bs-sidenav fade" id="sidebar-friend-links">
@@ -324,25 +346,27 @@
     </aside>
     
 </aside>
+
             </div>
         </div>
     </div>
     <footer id="gal-footer">
     <div class="container">
-        Copyright © 2018 Amish Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>.&nbsp;Theme by <a href="https://github.com/ZEROKISEKI" target="_blank">AONOSORA</a>
+        Copyright © 2026 Amish Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a>.&nbsp;Theme by <a href="https://github.com/ZEROKISEKI" target="_blank" rel="noopener">AONOSORA</a>
     </div>
 </footer>
 
-<div style="position:absolute; bottom:120px left:auto; width:85%">
-    <iframe frameborder="yes" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=1870515873&auto=1&height=66"></iframe>
+<div class="gal-music-player hidden-xs">
+    <iframe frameborder="0" marginwidth="0" marginheight="0" width="330" height="86" loading="lazy" title="音乐播放器" src="//music.163.com/outchain/player?type=2&id=1870515873&auto=1&height=66"></iframe>
 </div>
 
 <!-- 回到顶端 -->
 <div id="gal-gotop">
     <i class="fa fa-angle-up"></i>
 </div>
+
     <script>
-    const cdnPath = '/live2d/'
+    const cdnPath = '/live2d'
     const config = {
       // 资源路径
       path: {
@@ -413,7 +437,6 @@
       })
     }
   </script>
-</body>
 
 
 <script src="/js/activate-power-mode.js"></script>
@@ -452,9 +475,8 @@
 
 </script>
 <script>
-	POWERMODE.colorful = 'true';    // make power mode colorful
-	POWERMODE.shake = 'true';       // turn off shake
-	// TODO 这里根据具体情况修改
+	POWERMODE.colorful = true;
+	POWERMODE.shake = true;
 	document.body.addEventListener('input', POWERMODE);
 </script>
 <script>
@@ -467,8 +489,11 @@
 
 <script src="/js/hs.js"></script>
 <script src="/js/blog.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/pjax.js"></script>
 
 
 
 
+</body>
 </html>

@@ -1,120 +1,124 @@
 (function ($) {
+	'use strict';
 
-	// ------- 处理搜索侧边栏 -----------
+	var issueStorageKey = 'gal-issue-dismissed-v1';
 
-	var searchForm = $('#search-form');
-	var searchSubmit = searchForm.find('.btn-gal')
-	searchSubmit.each(function () {
-		$(this).on('click', function (event) {
-			var searchInput = $(this).prev()
-			var input = searchInput.val().trim()
-			if(input === null || input === '') {
-				event.preventDefault();
-				searchInput.focus()
+	function initIssue(root) {
+		var issue = $(root || document).find('#gal-issue');
+		if (!issue.length) return;
+
+		try {
+			if (window.localStorage.getItem(issueStorageKey) === '1') {
+				issue.hide();
 			}
-		})
-	})
-	
-	// ------- 处理搜索侧边栏结束 --------
-
-	var slideList = []
-	var prefix = window.slideConfig.prefix
-	var ext = '.' + window.slideConfig.ext
-	var maxCount = window.slideConfig.maxCount
-	for(var k = 0; k < 6; k++) {
-		var n = Math.floor(Math.random() * maxCount) + 1
-		while(slideList.indexOf(n) !== -1) {
-			n = Math.floor(Math.random() * maxCount) + 1
+		} catch (error) {
+			// 浏览器禁用存储时，公告仍可在当前页面关闭。
 		}
-		slideList.push(n)
+
+		issue.find('.close').off('click.galBlog').on('click.galBlog', function () {
+			try {
+				window.localStorage.setItem(issueStorageKey, '1');
+			} catch (error) {
+				// 忽略隐私模式或浏览器存储限制。
+			}
+		});
 	}
 
-	// ------- 处理背景图 --------------
+	function initSearchForm(root) {
+		$(root || document).find('#search-form .btn-gal').each(function () {
+			$(this).off('click.galBlog').on('click.galBlog', function (event) {
+				var searchInput = $(this).prev();
+				if (searchInput.val().trim() === '') {
+					event.preventDefault();
+					searchInput.focus();
+				}
+			});
+		});
+	}
 
-	var cdSlideShow = $('.cb-slideshow')
-	cdSlideShow.find('span').each(function (i, span) {
-		$(this).css('backgroundImage', 'url(\'' + prefix + slideList[i] + ext + '\')')
-	})
+	function initPanels(root) {
+		var $root = $(root || document);
 
-	// ------- 处理背景图结束 -----------
+		$root.find('.panel-toggle').off('click.galBlog').on('click.galBlog', function () {
+			var that = $(this);
+			var panelGal = that.parents('.panel-gal');
+			if (that.hasClass('fa-chevron-circle-up')) {
+				that.removeClass('fa-chevron-circle-up').addClass('fa-chevron-circle-down');
+				panelGal.addClass('toggled');
+			} else {
+				that.removeClass('fa-chevron-circle-down').addClass('fa-chevron-circle-up');
+				panelGal.removeClass('toggled');
+			}
+		});
 
-	var panelToggle = $('.panel-toggle')
-	var panelRemove = $('.panel-remove')
-	panelToggle.on('click', function () {
-		var that = $(this)
-		var panelGal = that.parents('.panel-gal')
-		if(that.hasClass('fa-chevron-circle-up')) {
-			that.removeClass('fa-chevron-circle-up').addClass('fa-chevron-circle-down')
-			panelGal.addClass('toggled')
-		} else {
-			that.removeClass('fa-chevron-circle-down').addClass('fa-chevron-circle-up')
-			panelGal.removeClass('toggled')
+		$root.find('.panel-remove').off('click.galBlog').on('click.galBlog', function () {
+			var that = $(this);
+			that.parents('.panel').animate({ opacity: 0 }, 300, function () {
+				$(this).css('display', 'none');
+			});
+		});
+	}
+
+	function initSidebarTabs(root) {
+		var sidebarTabs = $(root || document).find('#tags-tab, #friend-links-tab, #links-tab');
+		if (!sidebarTabs.length) return;
+
+		sidebarTabs.first().tab('show');
+		sidebarTabs.off('click.galBlog').on('click.galBlog', function (event) {
+			event.preventDefault();
+			$(this).tab('show');
+		});
+	}
+
+	function initPage(root) {
+		initIssue(root);
+		initSearchForm(root);
+		initPanels(root);
+		initSidebarTabs(root);
+	}
+
+	function initBackgroundSlideshow() {
+		if (!window.slideConfig) return;
+
+		var slideList = [];
+		var prefix = window.slideConfig.prefix;
+		var ext = '.' + window.slideConfig.ext;
+		var maxCount = Number(window.slideConfig.maxCount);
+		if (maxCount > 0) {
+			var slideCount = Math.min(6, maxCount);
+			while (slideList.length < slideCount) {
+				var n = Math.floor(Math.random() * maxCount) + 1;
+				if (slideList.indexOf(n) === -1) slideList.push(n);
+			}
 		}
-	})
-	panelRemove.on('click', function () {
-		var that = $(this)
-		// TODO 不用jqueryUI
-		that.parents('.panel').animate({
-			opacity: 0
-		}, 1000, function () {
-			$(this).css('display', 'none')
-			// $(this).css('opacity', 1)
-		})
-	})
 
-	var tagsTab = $('#tags-tab')
-	var friendLinksTab = $('#friend-links-tab')
-	var linksTab = $('#links-tab')
-
-	if (tagsTab) {
-		tagsTab.tab('show')
-	} else if (friendLinksTab) {
-		friendLinksTab.tab('show')
-	} else if (linksTab) {
-		linksTab.tab('show')
+		$('.cb-slideshow').find('span').each(function (index, span) {
+			if (slideList.length) {
+				$(span).css('backgroundImage', 'url(\'' + prefix + slideList[index % slideList.length] + ext + '\')');
+			}
+		});
 	}
 
+	function initGoTop() {
+		var goTop = $('#gal-gotop');
+		if (!goTop.length) return;
 
-	if (tagsTab) {
-		tagsTab.on('click', function (e) {
-			e.preventDefault()
-			$(this).tab('show')
-		})
+		goTop.css('bottom', '-40px').css('display', 'block');
+		$(window).on('scroll.galBlog', function () {
+			goTop.css('bottom', $(this).scrollTop() > 200 ? '20px' : '-40px');
+		});
+		goTop.on('click.galBlog', function () {
+			$('body,html').animate({ scrollTop: 0 }, 800);
+		});
 	}
 
-	if (friendLinksTab) {
-		friendLinksTab.on('click', function (e) {
-			e.preventDefault()
-			$(this).tab('show')
-		})
-	}
+	$(function () {
+		initBackgroundSlideshow();
+		initGoTop();
+		initPage(document);
+	});
 
-	if (linksTab) {
-		linksTab.on('click', function (e) {
-			e.preventDefault()
-			$(this).tab('show')
-		})
-	}
-
-	// ------- 处理返回顶端 -------------
-
-	var goTop = $('#gal-gotop')
-	goTop.css('bottom', '-40px')
-	goTop.css('display', 'block')
-	$(window).on('scroll', function () {
-		if($(this).scrollTop() > 200) {
-			goTop.css('bottom', '20px')
-		} else {
-			goTop.css('bottom', '-40px')
-		}
-	})
-	goTop.on('click', function () {
-		$('body,html').animate({
-			scrollTop: 0
-		}, 800)
-	})
-
-	// ------- 处理返回顶端结束 ----------
-	
-})($)
-
+	document.addEventListener('gal:page-loaded', function (event) {
+		initPage(event.detail && event.detail.root ? event.detail.root : document);
+	});
+})($);
